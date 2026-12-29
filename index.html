@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte de vías Carley</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dde4e8,#161b1e);--card:light-dark(#fff,#22272b);--ink:light-dark(#0c0e10,#f1f4f6);--mut:light-dark(#46505a,#aab4bd);--line:light-dark(#b4bdc5,#3b434a);--slate:light-dark(#46606c,#9db8c4);--red:light-dark(#cf0511,#ff6a5e);--amb:light-dark(#8f5200,#ffb454);--land:light-dark(#f3f5f6,#2a3036);--blue:light-dark(#0b5cab,#7fbcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}h2{font-size:26px}p{margin:0;max-width:68ch}
+.w{max-width:1240px;margin:auto;padding:28px max(4vw,16px)}a{color:inherit}
+button,select{font:inherit;min-height:44px;border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:0 14px;border-radius:4px}button{cursor:pointer}
+button[aria-pressed=true],.pri{background:var(--slate);border-color:var(--slate);color:light-dark(#fff,#111)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.interrumpido{color:var(--red)}.restringido{color:var(--amb)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.libre{color:light-dark(#007a2e,#5fd38a)}.logo{background:#fff}.logo .w{padding-block:16px}.logo img{display:block;width:clamp(150px,20vw,210px);height:auto}.logo i{display:block;height:6px;background:linear-gradient(90deg,#009a3a 0 50%,#fdca06 50% 80%,#e30613 80%)}
+</style></head><body><div class="logo"><div class="w"><img src="logo.png" width="240" height="115" alt="Carley, siempre soluciones"></div><i></i></div>
+<style>header h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch;text-wrap:balance}header p{margin-top:12px}header .m{color:var(--mut);font-size:14px;margin:0 0 10px}#viejo{background:var(--red);color:var(--bg);padding:12px 16px;margin-bottom:16px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--card);margin-top:24px}.trip{padding:22px}.sel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}.sel label{font-size:14px;display:grid;gap:4px}.sel select{width:100%}
+.big{font-size:clamp(46px,8vw,84px);margin-top:20px}.kms{display:flex;gap:24px;margin:8px 0 16px;flex-wrap:wrap}.kms b{display:block;font-size:22px}.kms span{font-size:14px;color:var(--mut)}
+.tr{border-top:1px solid var(--line);padding:14px 0}.tr h3{font-size:19px;display:flex;justify-content:space-between;gap:12px}.tr p{margin-top:6px;font-size:15px}.tr ol,.tr ul{margin:10px 0 0;padding-left:20px;font-size:15px}.tr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;font-size:15px}
+#map{background:light-dark(#b9c6d0,#101315);position:relative}#map svg{display:block;width:100%;height:auto;position:sticky;top:0}#map text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}#map circle.al{cursor:pointer}
+@media(max-width:680px){.main{grid-template-columns:minmax(0,1fr)}#map text{font-size:20px}}</style>
+<div class="w"><header><div id="viejo" hidden></div><p class="m" id="corte">Grupo Carley. Cargando el reporte…</p><h1 id="tit">Reporte de vías Carley</h1><p id="res"></p></header>
+<div class="main"><section class="trip" aria-live="polite"><div class="sel"><label for="o">Origen<select id="o"></select></label><button id="sw" aria-label="Invertir origen y destino">⇄</button><label for="d">Destino<select id="d"></select></label></div>
+<div class="big" id="ex"></div><p id="exl"></p><div class="kms" id="kms"></div><button class="pri" id="cp">Copiar resumen para WhatsApp</button><div id="trs" style="margin-top:18px"></div></section>
+<div id="map"></div></div></div>
+<style>.fil{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:600}tr.on td{background:light-dark(#fff1b8,#4a4015)}td b{white-space:nowrap}
+@media(max-width:680px){thead{display:none}tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}}
+footer{font-size:14px;color:var(--mut)}footer ul{padding-left:18px;columns:2 280px}footer p{margin-bottom:10px}</style>
+<div class="w"><h2>Puntos en tus rutas</h2><div class="fil" id="fil"></div><table><thead><tr><th>Estado</th><th>Vía y km</th><th>Lugar</th><th>Motivo</th><th>Actualizado</th></tr></thead><tbody id="tb"></tbody></table></div>
+<footer class="w"><h2 style="margin-bottom:12px;color:var(--ink)">Cómo se calcula</h2><p>El estado viene de SUTRAN y, donde se indica, de prensa del día. Los kilómetros se miden entre accesos de cada ciudad con OpenStreetMap, redondeados; el desvío Ica–Arequipa coincide con el total Lima–Arequipa de 1,640 km que publica SUTRAN.</p><p>SUTRAN no certifica el desvío por largo o peso de cada unidad. Antes de despachar, confirma el paso con SUTRAN o la Policía de Carreteras, sobre todo para carga sobredimensionada.</p><ul id="fu"></ul></footer>
+<script src="geo.js"></script><script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>Math.round(x).toLocaleString('en-US');
+const NOM={interrumpido:'Interrumpido',restringido:'Restringido',libre:'Con paso'};
+const C={Tacna:[-18.01,-70.25],Arequipa:[-16.41,-71.54],Ica:[-14.07,-75.73],Chimbote:[-9.08,-78.58],Trujillo:[-8.11,-79.03],Chiclayo:[-6.77,-79.84],Piura:[-5.19,-80.63],Talara:[-4.58,-81.27]};
+let D,sel=null,filtro='ruta';
+const X=o=>(o+82.9)*42,Y=a=>(-3-a)*43,P=(s,k)=>s.split(' ').map(p=>{const[a,b]=p.split(',');return X(b/k).toFixed(1)+','+Y(a/k).toFixed(1)}).join(' ');
+const viaje=()=>{const c=[D.tramos[0].de,...D.tramos.map(t=>t.a)],i=c.indexOf($('o').value),j=c.indexOf($('d').value),t=D.tramos.slice(Math.min(i,j),Math.max(i,j));return{t:i>j?[...t].reverse():t,rev:i>j}};
+const inv=s=>s.split(' – ').reverse().join(' – ');
+function calc(){const{t,rev}=viaje(),nor=t.reduce((s,x)=>s+x.normal,0),ex=t.reduce((s,x)=>s+(x.alt&&x.confirmada?x.alt-x.normal:0),0),du=t.filter(x=>x.alt&&!x.confirmada),cor=t.filter(x=>x.estado=='interrumpido'&&!x.alt);return{t,rev,nor,ex,du,cor}}
+function mapa(){const{t}=calc(),ids=t.map(x=>x.id),L=(k,st)=>GEO.rutas[k]||st?`<polyline points="${P(st||GEO.rutas[k],1000)}" fill="none" `:'';
+let s=`<svg viewBox="0 0 620 680" role="img" aria-label="Mapa del Perú con las rutas y los puntos de alerta"><polygon points="${P(GEO.peru,100)}" fill="var(--land)" stroke="var(--line)"/>`;
+D.tramos.forEach(x=>{const on=ids.includes(x.id),l=L(x.id);if(l)s+=l+`stroke="${x.estado=='interrumpido'?'var(--red)':'var(--ink)'}" stroke-width="${on?4:2}" opacity="${on?1:.35}"/>`;const a=x.alt?L('alt-'+x.id,x.geoAlt):'';if(a)s+=a+`stroke="var(--blue)" stroke-width="${on?4:2}" opacity="${on?1:.35}" ${x.confirmada?'':'stroke-dasharray="4 5"'}/>`});
+if(D.tramos.some(x=>x.id=='aqp-ica'&&x.alt))s+=`<text x="${X(-72.75)}" y="${Y(-13.25)}" style="fill:var(--blue)">Desvío por la sierra</text>`;
+D.alertas.forEach((a,i)=>s+=`<circle class="al" data-i="${i}" cx="${X(a.lng).toFixed(1)}" cy="${Y(a.lat).toFixed(1)}" r="${sel===i?11:7}" fill="${a.estado=='interrumpido'?'var(--red)':'var(--amb)'}" stroke="var(--card)" stroke-width="2"><title>${E(a.via+' km '+a.km+': '+a.motivo)}</title></circle>`);
+for(const k in C){const[a,o]=C[k],r=k=='Arequipa'||k=='Tacna'||k=='Piura';s+=`<circle cx="${X(o)}" cy="${Y(a)}" r="4" fill="var(--ink)"/><text x="${X(o)+(r?10:-10)}" y="${Y(a)+(k=='Talara'?-8:5)}" text-anchor="${r?'start':'end'}">${k}</text>`}
+$('map').innerHTML=s+'</svg>'}
+function trip(){const{t,rev,nor,ex,du,cor}=calc();
+$('ex').textContent=t.length?(cor.length||(!ex&&du.length)?'Esperar':ex?'+'+n(ex)+' km':'0 km'):'–';$('ex').className='big '+(ex||du.length||cor.length?'interrumpido':'');
+$('exl').textContent=!t.length?'Elige dos ciudades distintas.':(cor.length?'Hay un tramo cortado sin desvío disponible.':ex?'adicionales por el desvío'+(du.length?'. Además, un tramo del viaje no tiene desvío confirmado.':'.'):du.length?'No hay desvío confirmado para semitrailer.':'adicionales. La ruta habitual tiene paso.');
+$('kms').innerHTML=t.length?`<div><b>${n(nor)} km</b><span>ruta habitual</span></div>`+(ex?`<div><b>${n(nor+ex)} km</b><span>con desvío</span></div>`:''):'';
+$('trs').innerHTML=t.map(x=>`<div class="tr"><h3><span>${E(rev?x.a+' – '+x.de:x.de+' – '+x.a)}</span><span class="${E(x.estado)}">${NOM[x.estado]||''}</span></h3><p>${E(x.via)}, ${n(x.normal)} km</p><p>${E(x.indicacion)}</p>`+(x.pasos?.length?`<details ${x.confirmada?'open':''}><summary>${x.confirmada?'Ruta alterna para semitrailer':'Posible desvío, sin confirmar'}: ${n(x.alt)} km (+${n(x.alt-x.normal)})</summary><ol>${(rev?[...x.pasos].reverse():x.pasos).map(p=>`<li>${E(rev?inv(p[0]):p[0])}: ${n(p[1])} km</li>`).join('')}</ol></details>`:'')+(x.avisos?.length?`<ul>${x.avisos.map(a=>`<li>${E(a)}</li>`).join('')}</ul>`:'')+'</div>').join('');mapa();tabla()}
+function tabla(){const ids=calc().t.map(x=>x.id),f={ruta:a=>ids.includes(a.tramo),todos:()=>1,interrumpido:a=>a.estado=='interrumpido',restringido:a=>a.estado=='restringido'};
+$('fil').innerHTML=[['ruta','Mi viaje'],['todos','Todas mis rutas'],['interrumpido','Interrumpidos'],['restringido','Restringidos']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==filtro}">${l} (${D.alertas.filter(f[k]).length})</button>`).join('');
+$('tb').innerHTML=D.alertas.map((a,i)=>f[filtro](a)?`<tr class="${sel===i?'on':''}" id="a${i}"><td class="${E(a.estado)}"><b>${NOM[a.estado]||''}</b></td><td><b>${E(a.via)}</b> km ${E(a.km)}${a.nota?' ('+E(a.nota)+')':''}</td><td>${E(a.lugar)}</td><td>${E(a.motivo)}</td><td>${E(a.actualizado)}<br>${E(a.codigo)}</td></tr>`:'').join('')||'<tr><td colspan="5">Sin alertas en este viaje.</td></tr>'}
+function wsp(){const{t,rev,nor,ex,du}=calc();return[`*Reporte de vías Carley*, ${D.corte}`,`*${$('o').value} – ${$('d').value}*: habitual ${n(nor)} km`+(ex?`, con desvío ${n(nor+ex)} km (+${n(ex)} km)`:''),...t.map(x=>`• ${rev?x.a+' – '+x.de:x.de+' – '+x.a}: ${(NOM[x.estado]||'').toUpperCase()}. ${x.indicacion}`+(x.alt&&x.confirmada?` Ruta alterna: ${(rev?[...x.pasos].reverse():x.pasos).map(p=>rev?inv(p[0]):p[0]).join(' / ')}.`:'')),'Fuente: SUTRAN y prensa. Confirmar antes de despachar.'].join('\n')}
+fetch('datos.json').then(r=>r.json()).then(j=>{D=j;$('corte').textContent=`Grupo Carley. Datos de SUTRAN al ${j.corte} En todo el país: ${j.nacional.interrumpido} vías interrumpidas y ${j.nacional.restringido} restringidas.`;$('tit').textContent=j.titular;$('res').textContent=j.resumen;
+const h=new Date(),hoy=[h.getFullYear(),String(h.getMonth()+1).padStart(2,'0'),String(h.getDate()).padStart(2,'0')].join('-');if(j.fecha<hoy){$('viejo').hidden=false;$('viejo').textContent=`Este reporte es del ${j.corte} Todavía no hay actualización de hoy: revisa SUTRAN antes de despachar.`}
+const c=[j.tramos[0].de,...j.tramos.map(t=>t.a)],op=c.map(x=>`<option>${E(x)}</option>`).join('');$('o').innerHTML=$('d').innerHTML=op;$('o').value='Ica';$('d').value='Arequipa';try{const s=JSON.parse(localStorage.viaje||'null');if(s&&c.includes(s[0])&&c.includes(s[1]))[$('o').value,$('d').value]=s}catch{}
+$('fu').innerHTML=j.fuentes.filter(f=>/^https:/.test(f[1])).map(f=>`<li><a href="${E(f[1])}">${E(f[0])}</a></li>`).join('');
+const ch=()=>{sel=null;try{localStorage.viaje=JSON.stringify([$('o').value,$('d').value])}catch{}trip()};$('o').onchange=$('d').onchange=ch;$('sw').onclick=()=>{[$('o').value,$('d').value]=[$('d').value,$('o').value];ch()};
+$('fil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;tabla()}};
+$('map').onclick=e=>{const i=e.target.dataset?.i;if(i!=null){sel=+i;filtro='todos';mapa();tabla();$('a'+i).scrollIntoView({block:'center'})}};
+$('cp').onclick=()=>navigator.clipboard.writeText(wsp()).then(()=>$('cp').textContent='Copiado: pégalo en WhatsApp',()=>$('cp').textContent='No se pudo copiar');trip()}).catch(()=>{$('corte').textContent='No se pudo cargar el reporte. Recarga la página.'});
+}</script></body></html>
