@@ -2,8 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dde4e8,#161b1e);--card:light-dark(#fff,#22272b);--ink:light-dark(#0c0e10,#f1f4f6);--mut:light-dark(#46505a,#aab4bd);--line:light-dark(#b4bdc5,#3b434a);--slate:light-dark(#46606c,#9db8c4);--red:light-dark(#cf0511,#ff6a5e);--amb:light-dark(#8f5200,#ffb454);--land:light-dark(#f3f5f6,#2a3036);--blue:light-dark(#0b5cab,#7fbcff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#eef2f6;--card:light-dark(#fff,#22272b);--ink:#14233a;--mut:#4a5a6e;--line:#c8d2dd;--slate:#12355b;--red:light-dark(#cf0511,#ff6a5e);--amb:light-dark(#8f5200,#ffb454);--land:light-dark(#f3f5f6,#2a3036);--blue:light-dark(#0b5cab,#7fbcff)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}h2{font-size:26px}p{margin:0;max-width:68ch}
 .w{max-width:1240px;margin:auto;padding:28px max(4vw,16px)}a{color:inherit}
@@ -12,12 +11,13 @@ button[aria-pressed=true],.pri{background:var(--slate);border-color:var(--slate)
 .interrumpido{color:var(--red)}.restringido{color:var(--amb)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .libre{color:light-dark(#007a2e,#5fd38a)}.logo{background:#fff}.logo .w{padding-block:16px}.logo img{display:block;width:clamp(150px,20vw,210px);height:auto}.logo i{display:block;height:6px;background:linear-gradient(90deg,#009a3a 0 50%,#fdca06 50% 80%,#e30613 80%)}
+header{background:#12355b;color:#fff;padding:26px 28px;border-bottom:4px solid #fdca06}header .m{color:#d3deea!important}thead th{background:#12355b;color:#fff!important}h2{color:#12355b}footer{border-top:1px solid var(--line)}@media(max-width:680px){header{padding:20px 18px}}
 </style></head><body><div class="logo"><div class="w"><img src="logo.png?v=2" width="240" height="115" alt="Carley, siempre soluciones"></div><i></i></div>
 <style>header h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch;text-wrap:balance}header p{margin-top:12px}header .m{color:var(--mut);font-size:14px;margin:0 0 10px}#viejo{background:var(--red);color:var(--bg);padding:12px 16px;margin-bottom:16px}
 .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--card);margin-top:24px}.trip{padding:22px}.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;align-items:end}.sel label{font-size:14px;display:grid;gap:4px}.sel select{width:100%}
 .big{font-size:clamp(46px,8vw,84px);margin-top:20px}.kms{display:flex;gap:24px;margin:8px 0 16px;flex-wrap:wrap}.kms b{display:block;font-size:22px}.kms span{font-size:14px;color:var(--mut)}
 .tv{font-size:22px;margin:22px 0 10px}.tr{border-top:1px solid var(--line);padding:14px 0}.tr h3{font-size:19px;display:flex;justify-content:space-between;gap:12px}.tr p{margin-top:6px;font-size:15px}.tr ol,.tr ul{margin:10px 0 0;padding-left:20px;font-size:15px}.tr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;font-size:15px}
-#map{background:light-dark(#b9c6d0,#101315);position:relative}#map svg{display:block;width:100%;height:auto;position:sticky;top:0}#map text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}#map circle.al{cursor:pointer}
+#map{background:#c9d8e6;position:relative}#map svg{display:block;width:100%;height:auto;position:sticky;top:0}#map text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}#map circle.al{cursor:pointer}
 @media(max-width:680px){.main{grid-template-columns:minmax(0,1fr)}#map text{font-size:20px}}</style>
 <div class="w"><header><div id="viejo" hidden></div><p class="m" id="corte">Grupo Carley. Cargando el reporte…</p><h1 id="tit">Reporte de vías Carley</h1><p id="res"></p></header>
 <div class="main"><section class="trip" aria-live="polite"><div class="sel"><label for="o">Origen<select id="o"></select></label><label for="d">Destino<select id="d"></select></label><label for="r">Retorno<select id="r"></select></label></div>
